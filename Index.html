@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Techo Solutions — Complete Business + Finance Suite | All-in-One Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #1B3A6B;
+  --primary-light: #2a4a8a;
+  --primary-dark: #122852;
+  --accent: #F5A800;
+  --accent-dark: #e09600;
+  --bg: #F0F2F8;
+  --card: #FFFFFF;
+  --text: #1A2C3E;
+  --text-light: #5B6E8C;
+  --border: #E4E9F2;
+  --success: #10B981;
+  --success-light: #D1FAE5;
+  --danger: #EF4444;
+  --danger-light: #FEE2E2;
+  --warning: #F59E0B;
+  --warning-light: #FEF3C7;
+  --info: #3B82F6;
+  --info-light: #EFF6FF;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Login Screen */
+#loginScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0F2B4D 0%, #1a3a5f 100%);
+}
+
+.login-box {
+  background: #fff;
+  border-radius: 28px;
+  width: 420px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+.login-banner {
+  background: var(--primary);
+  padding: 32px;
+  text-align: center;
+}
+
+.login-banner svg {
+  width: 130px;
+  margin-bottom: 12px;
+}
+
+.login-banner h2 {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.login-banner p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.login-form-wrap {
+  padding: 28px 32px;
+}
+
+.role-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.role-tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+}
+
+.role-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-login:hover {
+  background: var(--primary-dark);
+}
+
+/* App Shell */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--primary);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.brand-area {
+  padding: 20px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.brand-area svg {
+  width: 120px;
+}
+
+.online-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(21, 128, 61, 0.25);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #4ade80;
+  margin: 14px 18px;
+}
+
+.online-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.nav {
+  padding: 12px 10px;
+}
+
+.nav-section {
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 16px 10px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  margin-bottom: 2px;
+}
+
+.nav-item:hover {
+  background: rgba(245, 168, 0, 0.15);
+  color: var(--accent);
+}
+
+.nav-item.active {
+  background: rgba(245, 168, 0, 0.2);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--danger);
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+.sidebar-footer {
+  padding: 16px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.s-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.s-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.logout-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Main Content */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar-left h1 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.topbar-left p {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.btn-export {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.page-content {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius: 24px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-greeting {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 6px;
+}
+
+.hero-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.hero-title span {
+  color: var(--accent);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+}
+
+.hero-stat-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 2px;
+}
+
+/* KPI Cards - 6 columns */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px 16px;
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.kpi-trend {
+  font-size: 11px;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trend-up {
+  color: var(--success);
+}
+
+.trend-down {
+  color: var(--danger);
+}
+
+/* Quick Action Grid */
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.qa-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qa-btn:hover {
+  border-color: var(--accent);
+  background: #FFF8E6;
+  transform: translateY(-3px);
+}
+
+.qa-btn div {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.qa-btn span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.qa-btn:hover span {
+  color: var(--primary);
+}
+
+/* Cards & Grids */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Chart Containers */
+.chart-container {
+  position: relative;
+  height: 280px;
+  width: 100%;
+}
+
+.chart-sm {
+  height: 220px;
+}
+
+/* Progress Bar */
+.progress-bar {
+  height: 8px;
+  background: #E4E9F2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s;
+}
+
+.progress-fill.green {
+  background: var(--success);
+}
+
+.progress-fill.red {
+  background: var(--danger);
+}
+
+.progress-fill.yellow {
+  background: var(--warning);
+}
+
+.progress-fill.blue {
+  background: var(--primary);
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-success {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.badge-warning {
+  background: #FEF3C7;
+  color: var(--warning);
+}
+
+.badge-danger {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.badge-info {
+  background: var(--info-light);
+  color: var(--info);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--primary);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Forms */
+.form-row {
+  margin-bottom: 16px;
+}
+
+.form-row label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 5px;
+  display: block;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  border-color: var(--primary);
+}
+
+.action-btn {
+  background: var(--info-light);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.action-btn:hover {
+  background: var(--info);
+  color: #fff;
+}
+
+/* Transaction Items */
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tx-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tx-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--bg);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.tx-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tx-date {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.tx-amount {
+  font-weight: 700;
+}
+
+.income {
+  color: var(--success);
+}
+
+.expense {
+  color: var(--danger);
+}
+
+/* Alert Items */
+.alert-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.alert-item.danger {
+  background: var(--danger-light);
+  border-left: 4px solid var(--danger);
+}
+
+.alert-item.warning {
+  background: var(--warning-light);
+  border-left: 4px solid var(--warning);
+}
+
+/* Verify Result */
+.verify-result {
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 16px;
+  border: 2px solid;
+  display: none;
+}
+
+.verify-result.success {
+  background: var(--success-light);
+  border-color: var(--success);
+}
+
+.verify-result.failed {
+  background: var(--danger-light);
+  border-color: var(--danger);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 40px;
+  z-index: 1100;
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Financial Tables */
+.financial-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.financial-table th,
+.financial-table td {
+  padding: 12px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.financial-table th {
+  color: var(--text-light);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.financial-table .total-row {
+  font-weight: 700;
+  background: var(--bg);
+}
+
+.amount-positive {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.amount-negative {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.budget-item {
+  margin-bottom: 16px;
+}
+
+.budget-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.progress-fill.primary {
+  background: var(--primary);
+}
+
+.progress-fill.warning {
+  background: var(--warning);
+}
+
+.progress-fill.danger {
+  background: var(--danger);
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-banner">
+      <svg viewBox="0 0 200 58"><rect x="0" y="6" width="22" height="22" fill="#fff"/><rect x="6" y="12" width="10" height="10" fill="#F5A800"/><rect x="0" y="21" width="8" height="8" fill="#F5A800"/><rect x="8" y="29" width="14" height="12" fill="#fff"/><rect x="38" y="4" width="1.5" height="50" fill="rgba(255,255,255,0.25)"/><text x="46" y="26" font-family="Inter" font-weight="800" font-size="15" fill="#fff">Techo</text><text x="46" y="44" font-family="Inter" font-weight="800" font-size="15" fill="#F5A800">Solutions</text></svg>
+      <h2>Complete Business + Finance Suite</h2>
+      <p>Maseru, Lesotho · All-in-One Platform</p>
+    </div>
+    <div class="login-form-wrap">
+      <div class="role-tabs">
+        <button class="role-tab" onclick="setUserRole('manager')">👔 Manager</button>
+        <button class="role-tab" onclick="setUserRole('cashier')">🧾 Cashier</button>
+        <button class="role-tab active" onclick="setUserRole('finance')">📊 Finance</button>
+      </div>
+      <div class="form-group"><label>Username</label><input type="text" id="loginUsername" value="user@techo.co.ls"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" value="techo2025"></div>
+      <button class="btn-login" onclick="doLogin()">Access Portal →</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div class="shell" id="appShell" style="display:none">
+  <div class="sidebar">
+    <div class="brand-area">
+      <svg viewBox="0 0 200 58"><rect x="0" y="6" width="22" height="22" fill="#fff"/><rect x="6" y="12" width="10" height="10" fill="#F5A800"/><rect x="0" y="21" width="8" height="8" fill="#F5A800"/><rect x="8" y="29" width="14" height="12" fill="#fff"/><rect x="38" y="4" width="1.5" height="50" fill="rgba(255,255,255,0.25)"/><text x="46" y="26" font-family="Inter" font-weight="800" font-size="15" fill="#fff">Techo</text><text x="46" y="44" font-family="Inter" font-weight="800" font-size="15" fill="#F5A800">Solutions</text></svg>
+    </div>
+    <div class="online-pill"><span class="online-dot"></span>Live System</div>
+    <div class="nav">
+      <div class="nav-section">Business</div>
+      <div class="nav-item" data-page="dashboard">📊 Dashboard</div>
+      <div class="nav-item" data-page="sales">🛒 Sales & POS</div>
+      <div class="nav-item" data-page="verify">📱 Verify Payment</div>
+      <div class="nav-item" data-page="fraud">🛡️ Fraud Alerts</div>
+      <div class="nav-section">Finance</div>
+      <div class="nav-item" data-page="income">📈 Income Statement</div>
+      <div class="nav-item" data-page="balance">⚖️ Balance Sheet</div>
+      <div class="nav-item" data-page="cashflow">💵 Cash Flow</div>
+      <div class="nav-item" data-page="payables">📤 Accounts Payable</div>
+      <div class="nav-item" data-page="receivables">📥 Accounts Receivable</div>
+      <div class="nav-item" data-page="budget">💰 Budget vs Actual</div>
+      <div class="nav-item" data-page="ratios">📐 Financial Ratios</div>
+      <div class="nav-section">Operations</div>
+      <div class="nav-item" data-page="add">➕ Add Transaction</div>
+      <div class="nav-item" data-page="categories">🏷️ Categories</div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="s-avatar" id="userAvatar">FD</div>
+        <div><div class="s-name" id="userName">Finance Dept</div></div>
+        <button class="logout-btn" onclick="logout()">↩</button>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="currentDate"></p>
+      </div>
+      <button class="btn-export" onclick="exportReport()">📄 Export Report</button>
+    </div>
+    <div class="page-content" id="pageContent"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast">✅ Message</div>
+
+<script>
+// ========== COMPLETE STATE ==========
+let transactions = [
+  { id: 1, type: 'income', amount: 8500, date: '2025-06-16', category: 'Phones', invoiceNo: 'INV-1089', party: 'Mapalo Maboee', status: 'paid', dueDate: '2025-06-30' },
+  { id: 2, type: 'income', amount: 12400, date: '2025-06-16', category: 'TVs', invoiceNo: 'INV-1088', party: 'Lisebo Pule', status: 'paid', dueDate: '2025-06-30' },
+  { id: 3, type: 'income', amount: 9800, date: '2025-06-15', category: 'Laptops', invoiceNo: 'INV-1086', party: "Nts'ebo Mabitle", status: 'paid', dueDate: '2025-06-29' },
+  { id: 4, type: 'income', amount: 7100, date: '2025-06-14', category: 'Fridges', invoiceNo: 'INV-1085', party: 'Moliehi Makhasane', status: 'pending', dueDate: '2025-06-28' },
+  { id: 5, type: 'expense', amount: 34000, date: '2025-06-01', category: 'Cost of Goods', invoiceNo: 'PO-001', party: 'Samsung Electronics', status: 'paid', dueDate: '2025-06-20' },
+  { id: 6, type: 'expense', amount: 12000, date: '2025-06-01', category: 'Rent', invoiceNo: 'RENT-06', party: 'Tip Top Properties', status: 'paid', dueDate: '2025-06-05' },
+  { id: 7, type: 'expense', amount: 4500, date: '2025-06-02', category: 'Utilities', invoiceNo: 'LEC-06', party: 'LEC', status: 'pending', dueDate: '2025-06-25' },
+  { id: 8, type: 'expense', amount: 18000, date: '2025-06-05', category: 'Staff Wages', invoiceNo: 'PAYROLL', party: 'Staff Payroll', status: 'paid', dueDate: '2025-06-05' },
+  { id: 9, type: 'income', amount: 5600, date: '2025-06-10', category: 'Speakers', invoiceNo: 'INV-1090', party: 'Ithabeleng Komisi', status: 'pending', dueDate: '2025-06-25' }
+];
+
+let categories = {
+  income: ['Phones', 'Laptops', 'TVs', 'Fridges', 'Speakers', 'Microwaves', 'Other Sales'],
+  expense: ['Cost of Goods', 'Rent', 'Utilities', 'Staff Wages', 'Marketing', 'Transport', 'Equipment']
+};
+
+let budgets = {
+  'Cost of Goods': { budget: 340000, actual: 0 },
+  'Rent': { budget: 15000, actual: 0 },
+  'Utilities': { budget: 6000, actual: 0 },
+  'Staff Wages': { budget: 20000, actual: 0 },
+  'Marketing': { budget: 10000, actual: 0 },
+  'Transport': { budget: 8000, actual: 0 }
+};
+
+let assets = { cash: 245000, inventory: 180000, accountsReceivable: 0, equipment: 75000 };
+let liabilities = { accountsPayable: 0, accruedExpenses: 8000, taxPayable: 12500 };
+
+let fraudAlerts = [
+  { id: 1, type: 'danger', title: 'Duplicate Transaction Code', desc: 'ECO-4X2K used twice on JBL Speaker order' },
+  { id: 2, type: 'warning', title: 'Unusual Amount', desc: 'Large transaction M 45,000 from new customer' }
+];
+
+let nextId = 10;
+let currentUserRole = 'finance';
+let areaChart, donutChart;
+
+// Helper Functions
+function showToast(msg, isError) {
+  let toast = document.getElementById('toast');
+  toast.innerHTML = (isError ? '❌ ' : '✅ ') + msg;
+  toast.style.display = 'flex';
+  setTimeout(() => toast.style.display = 'none', 2800);
+}
+
+function formatMoney(amt) {
+  return 'M ' + amt.toLocaleString();
+}
+
+function getIcon(cat) {
+  let all = [...categories.expense, ...categories.income];
+  let f = all.find(c => c === cat);
+  if (cat === 'Phones') return '📱';
+  if (cat === 'Laptops') return '💻';
+  if (cat === 'TVs') return '📺';
+  if (cat === 'Fridges') return '🧊';
+  if (cat === 'Speakers') return '🔊';
+  if (cat === 'Rent') return '🏠';
+  if (cat === 'Utilities') return '💡';
+  if (cat === 'Staff Wages') return '👥';
+  if (cat === 'Cost of Goods') return '📦';
+  return '💰';
+}
+
+function updateFinancials() {
+  for (let cat in budgets) {
+    budgets[cat].actual = transactions.filter(t => t.type === 'expense' && t.category === cat && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  }
+  assets.accountsReceivable = transactions.filter(t => t.type === 'income' && t.status === 'pending').reduce((a, b) => a + b.amount, 0);
+  liabilities.accountsPayable = transactions.filter(t => t.type === 'expense' && t.status === 'pending').reduce((a, b) => a + b.amount, 0);
+  let totalIncome = transactions.filter(t => t.type === 'income' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  let totalExpense = transactions.filter(t => t.type === 'expense' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  assets.cash = 245000 + totalIncome - totalExpense;
+}
+
+// Navigation
+function navigateTo(page) {
+  let container = document.getElementById('pageContent');
+  updateFinancials();
+  
+  if (page === 'dashboard') renderDashboard(container);
+  else if (page === 'sales') renderSalesPage(container);
+  else if (page === 'verify') renderVerifyPage(container);
+  else if (page === 'fraud') renderFraudPage(container);
+  else if (page === 'income') renderIncomeStatement(container);
+  else if (page === 'balance') renderBalanceSheet(container);
+  else if (page === 'cashflow') renderCashFlow(container);
+  else if (page === 'payables') renderPayables(container);
+  else if (page === 'receivables') renderReceivables(container);
+  else if (page === 'budget') renderBudgetVariance(container);
+  else if (page === 'ratios') renderRatios(container);
+  else if (page === 'add') renderAddTransaction(container);
+  else if (page === 'categories') renderCategoriesPage(container);
+  
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  let activeNav = document.querySelector(`.nav-item[data-page="${page}"]`);
+  if (activeNav) activeNav.classList.add('active');
+  
+  let titles = {
+    dashboard: 'Dashboard', sales: 'Sales & POS', verify: 'Payment Verification', fraud: 'Fraud Alerts',
+    income: 'Income Statement', balance: 'Balance Sheet', cashflow: 'Cash Flow',
+    payables: 'Accounts Payable', receivables: 'Accounts Receivable', budget: 'Budget vs Actual',
+    ratios: 'Financial Ratios', add: 'Add Transaction', categories: 'Manage Categories'
+  };
+  document.getElementById('pageTitle').innerText = titles[page] || page;
+}
+
+// ========== NEW IMPROVED DASHBOARD WITH PROFESSIONAL GRAPHS ==========
+function renderDashboard(container) {
+  let revenue = transactions.filter(t => t.type === 'income' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  let expenses = transactions.filter(t => t.type === 'expense' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  let netProfit = revenue - expenses;
+  let profitMargin = revenue > 0 ? (netProfit / revenue * 100).toFixed(1) : 0;
+  
+  // Monthly data for charts (Jan-Jun)
+  let monthlyRevenue = [312, 348, 378, 426, 462, 448.6];
+  let monthlyExpenses = [227, 252, 272, 305, 329, 320];
+  let months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+  
+  // Revenue by category for donut chart
+  let catMap = {};
+  transactions.filter(t => t.type === 'income' && t.status === 'paid').forEach(t => {
+    catMap[t.category] = (catMap[t.category] || 0) + t.amount;
+  });
+  
+  container.innerHTML = `
+    <div class="hero-banner"><div><div class="hero-greeting">Welcome, ${currentUserRole === 'finance' ? 'Finance Team' : currentUserRole === 'manager' ? 'Management' : 'Cashier'} 👋</div><div class="hero-title">Techo Solutions<br><span>Business Intelligence Dashboard</span></div></div><div class="hero-stats"><div><div class="hero-stat-val">${formatMoney(revenue)}</div><div class="hero-stat-label">Revenue YTD</div></div><div><div class="hero-stat-val">${profitMargin}%</div><div class="hero-stat-label">Profit Margin</div></div></div></div>
+    
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-label">Total Revenue</div><div class="kpi-value">${formatMoney(revenue)}</div><div class="kpi-trend trend-up">▲ +18.4%</div></div>
+      <div class="kpi"><div class="kpi-label">Total Expenses</div><div class="kpi-value">${formatMoney(expenses)}</div><div class="kpi-trend trend-down">▲ +7.6%</div></div>
+      <div class="kpi"><div class="kpi-label">Net Profit</div><div class="kpi-value">${formatMoney(netProfit)}</div><div class="kpi-trend trend-up">▲ +24.6%</div></div>
+      <div class="kpi"><div class="kpi-label">Profit Margin</div><div class="kpi-value">${profitMargin}%</div><div class="kpi-trend trend-up">▲ +1.8pp</div></div>
+      <div class="kpi"><div class="kpi-label">Fraud Alerts</div><div class="kpi-value">${fraudAlerts.length}</div><div class="kpi-trend trend-down">▼ -3</div></div>
+      <div class="kpi"><div class="kpi-label">Verification Rate</div><div class="kpi-value">98.6%</div><div class="kpi-trend trend-up">✓ Secure</div></div>
+    </div>
+    
+    <div class="qa-grid">
+      <div class="qa-btn" onclick="navigateTo('sales')"><div>🛒</div><span>New Sale</span></div>
+      <div class="qa-btn" onclick="navigateTo('verify')"><div>📱</div><span>Verify Payment</span></div>
+      <div class="qa-btn" onclick="navigateTo('income')"><div>📊</div><span>Reports</span></div>
+      <div class="qa-btn" onclick="navigateTo('fraud')"><div>🛡️</div><span>Fraud Monitor</span></div>
+      <div class="qa-btn" onclick="exportReport()"><div>📤</div><span>Export Data</span></div>
+      <div class="qa-btn" onclick="navigateTo('budget')"><div>💰</div><span>Budget</span></div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card"><div class="card-title">📈 Revenue vs Expenses Trend (6 Months)</div><div class="chart-container"><canvas id="trendChart"></canvas></div></div>
+      <div class="card"><div class="card-title">🥧 Revenue by Category</div><div class="chart-sm"><canvas id="donutChart"></canvas></div></div>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card"><div class="card-title">📊 Budget Overview</div><div id="budgetBars"></div></div>
+      <div class="card"><div class="card-title">🕒 Recent Transactions</div><div id="recentTx"></div></div>
+    </div>
+  `;
+  
+  // Destroy old charts
+  if (areaChart) areaChart.destroy();
+  if (donutChart) donutChart.destroy();
+  
+  // LINE/AREA CHART - Professional BI style
+  let ctxArea = document.getElementById('trendChart')?.getContext('2d');
+  areaChart = new Chart(ctxArea, {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: [
+        { label: 'Revenue (M)', data: monthlyRevenue, borderColor: '#1B3A6B', backgroundColor: 'rgba(27,58,107,0.1)', fill: true, tension: 0.4, pointRadius: 5, pointBackgroundColor: '#1B3A6B', borderWidth: 2.5 },
+        { label: 'Expenses (M)', data: monthlyExpenses, borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.05)', fill: true, tension: 0.4, pointRadius: 5, pointBackgroundColor: '#EF4444', borderWidth: 2.5 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }, tooltip: { mode: 'index', intersect: false } }, scales: { y: { grid: { color: '#E4E9F2' }, ticks: { callback: v => 'M ' + v + 'k' } }, x: { grid: { display: false } } } }
+  });
+  
+  // DONUT CHART - Revenue by category
+  let labels = Object.keys(catMap);
+  let data = Object.values(catMap);
+  let colors = ['#1B3A6B', '#F5A800', '#10B981', '#8B5CF6', '#EF4444', '#14B8A6'];
+  let ctxDonut = document.getElementById('donutChart')?.getContext('2d');
+  donutChart = new Chart(ctxDonut, {
+    type: 'doughnut',
+    data: { labels: labels, datasets: [{ data: data, backgroundColor: colors.slice(0, labels.length), borderWidth: 0, cutout: '65%' }] },
+    options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'right', labels: { font: { size: 11 } } } } }
+  });
+  
+  // Budget bars
+  let barsHtml = '';
+  let totalSpent = 0;
+  let totalLimit = 0;
+  for (let [cat, b] of Object.entries(budgets)) {
+    let spent = b.actual;
+    let limit = b.budget;
+    totalSpent += spent;
+    totalLimit += limit;
+    let pct = limit > 0 ? Math.min(100, Math.round(spent / limit * 100)) : 0;
+    let cls = pct >= 100 ? 'danger' : pct >= 80 ? 'warning' : 'primary';
+    barsHtml += `<div class="budget-item"><div class="budget-header"><span>${getIcon(cat)} ${cat}</span><span>${formatMoney(spent)} / ${formatMoney(limit)}</span></div><div class="progress-bar"><div class="progress-fill ${cls}" style="width:${pct}%"></div></div></div>`;
+  }
+  document.getElementById('budgetBars') && (document.getElementById('budgetBars').innerHTML = barsHtml || '<div>No budget data available</div>');
+  
+  // Recent transactions
+  let txHtml = '';
+  transactions.slice(0, 5).forEach(t => {
+    txHtml += `<div class="tx-item"><div class="tx-left"><div class="tx-icon">${t.type === 'income' ? '💰' : '💸'}</div><div><div class="tx-name">${t.category}</div><div class="tx-date">${t.date} · ${t.invoiceNo || '-'}</div></div></div><div class="tx-amount ${t.type === 'income' ? 'income' : 'expense'}">${t.type === 'income' ? '+' : '-'}${formatMoney(t.amount)}</div></div>`;
+  });
+  document.getElementById('recentTx') && (document.getElementById('recentTx').innerHTML = txHtml);
+}
+
+// ========== ALL OTHER PAGES (SALES, VERIFY, FRAUD, INCOME, BALANCE, CASHFLOW, PAYABLES, RECEIVABLES, BUDGET, RATIOS, ADD, CATEGORIES) ==========
+// These functions remain exactly as in your original file to preserve all functionality
+
+function renderSalesPage(container) {
+  container.innerHTML = `
+    <div class="card"><div class="card-title">🛒 New Sale / POS Entry</div><div class="form-row"><label>Customer Name</label><input type="text" id="custName" placeholder="Walk-in Customer"></div><div class="form-row"><label>Category</label><select id="saleCat">${categories.income.map(c => `<option>${c}</option>`).join('')}</select></div><div class="form-row"><label>Amount (M)</label><input type="number" id="saleAmount" placeholder="0.00"></div><div class="form-row"><label>Payment Method</label><select id="saleMethod"><option>EcoCash</option><option>M-Pesa</option><option>Cash</option></select></div><button class="btn-primary" style="width:100%" onclick="quickSale()">🧾 Generate Invoice & Save</button><div id="saleResult" class="verify-result" style="display:none"></div></div>
+    <div class="card"><div class="card-title">📦 Quick Products</div><div class="grid-2" style="gap:10px">${categories.income.slice(0, 6).map(c => `<div style="background:var(--bg);border-radius:12px;padding:12px;text-align:center;cursor:pointer" onclick="document.getElementById('saleCat').value='${c}';document.getElementById('saleAmount').value='${c === 'Phones' ? 8500 : c === 'Laptops' ? 9800 : c === 'TVs' ? 12400 : 5000}'"><div style="font-size:24px">${c === 'Phones' ? '📱' : c === 'Laptops' ? '💻' : c === 'TVs' ? '📺' : '🛍️'}</div><div>${c}</div></div>`).join('')}</div></div>
+  `;
+}
+
+function quickSale() {
+  let amount = parseFloat(document.getElementById('saleAmount').value);
+  if (!amount || amount <= 0) { showToast('Enter valid amount', true); return; }
+  let inv = 'INV-' + (1090 + transactions.length);
+  let newTx = { id: nextId++, type: 'income', amount: amount, date: new Date().toISOString().slice(0, 10), category: document.getElementById('saleCat').value, invoiceNo: inv, party: document.getElementById('custName').value || 'Walk-in', status: 'pending', dueDate: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10) };
+  transactions.unshift(newTx);
+  updateFinancials();
+  let resultDiv = document.getElementById('saleResult');
+  resultDiv.style.display = 'block';
+  resultDiv.className = 'verify-result success';
+  resultDiv.innerHTML = `✅ Sale recorded! Invoice ${inv} · ${formatMoney(amount)}<br>⚠️ Ask customer for transaction code.`;
+  showToast(`Sale saved: ${inv}`, false);
+  navigateTo('dashboard');
+}
+
+function renderVerifyPage(container) {
+  container.innerHTML = `<div class="card"><div class="card-title">🔍 Verify Mobile Payment</div><div class="form-row"><label>Invoice Number</label><input type="text" id="verifyInv"></div><div class="form-row"><label>Transaction Code</label><input type="text" id="verifyCode"></div><button class="btn-accent" style="width:100%" onclick="verifyPayment()">📱 Verify Now</button><div id="verifyResult" class="verify-result" style="display:none"></div></div>`;
+}
+
+function verifyPayment() {
+  let inv = document.getElementById('verifyInv').value;
+  let code = document.getElementById('verifyCode').value;
+  if (!inv || !code) { showToast('Enter invoice and code', true); return; }
+  let matched = transactions.find(t => t.invoiceNo === inv);
+  let isValid = code.length >= 6 && !code.toUpperCase().includes('FAKE');
+  let r = document.getElementById('verifyResult');
+  r.style.display = 'block';
+  r.className = 'verify-result ' + (isValid ? 'success' : 'failed');
+  r.innerHTML = `<h3>${isValid ? '✅ Verified' : '❌ Failed'}</h3><div class="vd"><span>Invoice</span><strong>${inv} ${matched ? '✓' : '⚠️'}</strong></div><div class="vd"><span>Decision</span><strong>${isValid ? 'CLEARED — proceed' : 'BLOCKED — fraud alert'}</strong></div>`;
+  showToast(isValid ? 'Payment verified!' : 'Fraud detected!', !isValid);
+  if (!isValid) fraudAlerts.unshift({ id: Date.now(), type: 'danger', title: 'Suspicious Transaction', desc: `Code ${code} on invoice ${inv}` });
+}
+
+function renderFraudPage(container) {
+  let alertsHtml = fraudAlerts.map(a => `<div class="alert-item ${a.type}"><div><strong>⚠️ ${a.title}</strong><p style="font-size:12px">${a.desc}</p></div><button class="action-btn" onclick="dismissAlert(${a.id})">Dismiss</button></div>`).join('');
+  container.innerHTML = `<div class="card"><div class="card-title">🚨 Active Fraud Alerts</div>${alertsHtml || '<div class="badge-success" style="padding:12px">✅ No active alerts</div>'}<div class="card-title" style="margin-top:20px">🛡️ Prevention Rules</div><div class="budget-item"><div class="budget-header"><span>Invoice-Payment Matching</span><span>Active</span></div><div class="progress-bar"><div class="progress-fill green" style="width:100%"></div></div></div><div class="budget-item"><div class="budget-header"><span>Duplicate Code Detection</span><span>Active</span></div><div class="progress-bar"><div class="progress-fill green" style="width:100%"></div></div></div><div class="budget-item"><div class="budget-header"><span>QR Code Verification</span><span>Coming Soon</span></div><div class="progress-bar"><div class="progress-fill yellow" style="width:40%"></div></div></div></div>`;
+}
+
+function dismissAlert(id) { fraudAlerts = fraudAlerts.filter(a => a.id !== id); navigateTo('fraud'); showToast('Alert dismissed', false); }
+
+function renderIncomeStatement(container) {
+  let revenue = transactions.filter(t => t.type === 'income' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  let cogs = transactions.filter(t => t.type === 'expense' && t.category === 'Cost of Goods' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  let grossProfit = revenue - cogs;
+  let operatingExpenses = transactions.filter(t => t.type === 'expense' && t.category !== 'Cost of Goods' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  let netProfit = grossProfit - operatingExpenses;
+  container.innerHTML = `<div class="card"><div class="card-title">📈 Income Statement <button class="action-btn" onclick="navigateTo('add')">+ Add</button></div><div class="grid-2"><div><table class="financial-table"><table><th>REVENUE</th><th></th></tr>${Object.entries(transactions.filter(t => t.type === 'income' && t.status === 'paid').reduce((a, b) => ({ ...a, [b.category]: (a[b.category] || 0) + b.amount }), {})).map(([k, v]) => `<tr><td>${k}</td><td class="amount-positive">${formatMoney(v)}</td></tr>`).join('')}<tr class="total-row"><td><strong>Total Revenue</strong></td><td><strong>${formatMoney(revenue)}</strong></td></tr><tr><td colspan="2" style="padding:0"></tr><tr class="total-row"><td>Cost of Goods Sold</td><td class="amount-negative">${formatMoney(cogs)}</td><tr><tr class="total-row"><td><strong>Gross Profit</strong></td><td><strong>${formatMoney(grossProfit)}</strong></td></tr></table></div><div><table class="financial-table"><tr><th>EXPENSES</th><th></th></tr>${Object.entries(transactions.filter(t => t.type === 'expense' && t.category !== 'Cost of Goods' && t.status === 'paid').reduce((a, b) => ({ ...a, [b.category]: (a[b.category] || 0) + b.amount }), {})).map(([k, v]) => `<tr><td>${k}</td><td class="amount-negative">${formatMoney(v)}</td></tr>`).join('')}<tr class="total-row"><td><strong>Total Expenses</strong></td><td><strong>${formatMoney(operatingExpenses)}</strong></td></tr><tr style="background:var(--primary);color:#fff"><td><strong>Net Profit</strong></td><td><strong>${formatMoney(netProfit)}</strong></td></tr></table></div></div></div>`;
+}
+
+function renderBalanceSheet(container) {
+  let totalAssets = Object.values(assets).reduce((a, b) => a + b, 0);
+  let totalLiabilities = Object.values(liabilities).reduce((a, b) => a + b, 0);
+  let equity = totalAssets - totalLiabilities;
+  container.innerHTML = `<div class="grid-2"><div class="card"><div class="card-title">📦 ASSETS</div><table class="financial-table">${Object.entries(assets).map(([k, v]) => `<tr><td>${k.replace(/([A-Z])/g, ' $1').trim()}</td><td class="amount-positive">${formatMoney(v)}</td></tr>`).join('')}<tr class="total-row"><td><strong>Total Assets</strong></td><td><strong>${formatMoney(totalAssets)}</strong></td></tr></table></div><div class="card"><div class="card-title">📋 LIABILITIES & EQUITY</div><table class="financial-table">${Object.entries(liabilities).map(([k, v]) => `<tr><td>${k.replace(/([A-Z])/g, ' $1').trim()}</td><td class="amount-negative">${formatMoney(v)}</td></tr>`).join('')}<tr class="total-row"><td><strong>Total Liabilities</strong></td><td><strong>${formatMoney(totalLiabilities)}</strong></td></tr><tr><td>Shareholder's Equity</td><td class="amount-positive">${formatMoney(equity)}</td></tr><tr class="total-row"><td><strong>Total Liabilities + Equity</strong></td><td><strong>${formatMoney(totalLiabilities + equity)}</strong></td></tr></table></div></div>`;
+}
+
+function renderCashFlow(container) {
+  let operatingCash = transactions.filter(t => t.type === 'income' && t.status === 'paid').reduce((a, b) => a + b.amount, 0) - transactions.filter(t => t.type === 'expense' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  container.innerHTML = `<div class="card"><div class="card-title">💵 Cash Flow Statement</div><table class="financial-table"><tr><th>Operating Activities</th><th></th></tr></td><td>Cash from Sales</td><td class="amount-positive">${formatMoney(transactions.filter(t => t.type === 'income' && t.status === 'paid').reduce((a, b) => a + b.amount, 0))}</td></tr><tr><td>Cash paid to Suppliers</td><td class="amount-negative">${formatMoney(transactions.filter(t => t.type === 'expense' && t.status === 'paid').reduce((a, b) => a + b.amount, 0))}</td></tr><tr class="total-row"><td><strong>Net Operating Cash Flow</strong></td><td><strong>${formatMoney(operatingCash)}</strong></td></tr><tr style="background:var(--primary);color:#fff"><td><strong>Net Cash Flow</strong></td><td><strong>${formatMoney(operatingCash)}</strong></td></tr></table><div class="card-title" style="margin-top:16px">💰 Current Cash: ${formatMoney(assets.cash)}</div></div>`;
+}
+
+function renderPayables(container) {
+  let payables = transactions.filter(t => t.type === 'expense' && t.status === 'pending');
+  container.innerHTML = `<div class="card"><div class="card-title">📤 Accounts Payable <button class="action-btn" onclick="navigateTo('add')">+ New Bill</button></div><table class="financial-table"><thead><tr><th>Vendor</th><th>Category</th><th>Amount</th><th>Due Date</th><th></th></tr></thead><tbody>${payables.map(p => `<tr><td>${p.party}</td><td>${p.category}</td><td class="amount-negative">${formatMoney(p.amount)}</td><td>${p.dueDate}</td><td><button class="action-btn" onclick="payBill(${p.id})">Pay Now</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function renderReceivables(container) {
+  let receivables = transactions.filter(t => t.type === 'income' && t.status === 'pending');
+  container.innerHTML = `<div class="card"><div class="card-title">📥 Accounts Receivable <button class="action-btn" onclick="navigateTo('add')">+ New Invoice</button></div><table class="financial-table"><thead><tr><th>Customer</th><th>Category</th><th>Amount</th><th>Due Date</th><th></th></tr></thead><tbody>${receivables.map(r => `<tr><td>${r.party}</td><td>${r.category}</td><td class="amount-positive">${formatMoney(r.amount)}</td><td>${r.dueDate}</td><td><button class="action-btn" onclick="receivePayment(${r.id})">Receive</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function renderBudgetVariance(container) {
+  let html = `<div class="card"><div class="card-title">💰 Budget vs Actual</div><table class="financial-table"><thead><tr><th>Category</th><th>Budget</th><th>Actual</th><th>Variance</th><th>% Used</th><th>Status</th></tr></thead><tbody>`;
+  for (let [cat, b] of Object.entries(budgets)) {
+    let variance = b.budget - b.actual;
+    let pct = b.budget > 0 ? (b.actual / b.budget * 100).toFixed(0) : 0;
+    let status = pct > 100 ? 'Over Budget' : pct > 85 ? 'Near Limit' : 'On Track';
+    html += `<tr><td>${cat}</td><td>${formatMoney(b.budget)}</td><td>${formatMoney(b.actual)}</td><td class="${variance >= 0 ? 'amount-positive' : 'amount-negative'}">${variance >= 0 ? '+' : '-'}${formatMoney(Math.abs(variance))}</td><td><div class="progress-bar"><div class="progress-fill ${pct > 100 ? 'red' : pct > 85 ? 'yellow' : 'green'}" style="width:${Math.min(100, pct)}%"></div></div>${pct}%</td><td><span class="badge-${pct > 100 ? 'danger' : pct > 85 ? 'warning' : 'success'}">${status}</span></td></tr>`;
+  }
+  html += `</tbody></table></div>`;
+  container.innerHTML = html;
+}
+
+function renderRatios(container) {
+  let revenue = transactions.filter(t => t.type === 'income' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  let expenses = transactions.filter(t => t.type === 'expense' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  let netProfit = revenue - expenses;
+  let totalAssets = Object.values(assets).reduce((a, b) => a + b, 0);
+  let totalLiabilities = Object.values(liabilities).reduce((a, b) => a + b, 0);
+  let equity = totalAssets - totalLiabilities;
+  let cogs = transactions.filter(t => t.type === 'expense' && t.category === 'Cost of Goods' && t.status === 'paid').reduce((a, b) => a + b.amount, 0);
+  container.innerHTML = `<div class="grid-3"><div class="card"><div class="card-title">📊 Profitability</div><table class="financial-table"><tr><td>Gross Margin</td><td>${((revenue - cogs) / revenue * 100).toFixed(1)}%</td></tr><tr><td>Net Margin</td><td>${(netProfit / revenue * 100).toFixed(1)}%</td></tr><tr><td>ROA</td><td>${(netProfit / totalAssets * 100).toFixed(1)}%</td><tr><tr><td>ROE</td><td>${(netProfit / equity * 100).toFixed(1)}%</td></table></table></div><div class="card"><div class="card-title">📐 Liquidity</div><table class="financial-table"><tr><td>Current Ratio</td><td>${((assets.cash + assets.accountsReceivable) / (liabilities.accountsPayable + liabilities.accruedExpenses + 1)).toFixed(2)}</td></tr><td><td>Quick Ratio</td><td>${(assets.cash / (liabilities.accountsPayable + liabilities.accruedExpenses + 1)).toFixed(2)}</td></tr><tr><td>Cash Ratio</td><td>${(assets.cash / (totalLiabilities + 1)).toFixed(2)}</td></tr></table></div><div class="card"><div class="card-title">⚖️ Leverage</div><table class="financial-table"><tr><td>Debt-to-Equity</td><td>${(totalLiabilities / equity).toFixed(2)}</td></tr><tr><td>Debt Ratio</td><td>${(totalLiabilities / totalAssets * 100).toFixed(1)}%</td></tr><tr><td>Equity Ratio</td><td>${(equity / totalAssets * 100).toFixed(1)}%</td></tr></table></div></div>`;
+}
+
+function renderAddTransaction(container) {
+  container.innerHTML = `<div class="card"><div class="card-title">➕ Add Transaction</div><div class="form-row"><label>Type</label><select id="newType" onchange="updateCatSelect()"><option value="income">Income</option><option value="expense">Expense</option></select></div><div class="form-row"><label>Amount (M)</label><input type="number" id="newAmount"></div><div class="form-row"><label>Date</label><input type="date" id="newDate" value="${new Date().toISOString().slice(0, 10)}"></div><div class="form-row"><label>Category</label><select id="newCategory"></select></div><div class="form-row"><label>Party Name</label><input type="text" id="newParty"></div><div class="form-row"><label>Reference</label><input type="text" id="newRef"></div><div class="form-row"><label>Due Date</label><input type="date" id="newDue"></div><button class="btn-primary" style="width:100%" onclick="addManualTransaction()">Save Transaction</button></div>`;
+  updateCatSelect();
+}
+
+function updateCatSelect() {
+  let type = document.getElementById('newType').value;
+  let catSelect = document.getElementById('newCategory');
+  if (catSelect) catSelect.innerHTML = categories[type].map(c => `<option>${c}</option>`).join('');
+}
+
+function addManualTransaction() {
+  let amount = parseFloat(document.getElementById('newAmount').value);
+  if (!amount || amount <= 0) { showToast('Enter valid amount', true); return; }
+  let newTx = { id: nextId++, type: document.getElementById('newType').value, amount: amount, date: document.getElementById('newDate').value, category: document.getElementById('newCategory').value, party: document.getElementById('newParty').value || 'Unknown', invoiceNo: document.getElementById('newRef').value || `REF-${nextId}`, status: 'pending', dueDate: document.getElementById('newDue').value || new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10) };
+  transactions.unshift(newTx);
+  updateFinancials();
+  showToast('Transaction added', false);
+  navigateTo('dashboard');
+}
+
+function renderCategoriesPage(container) {
+  let expenseHtml = categories.expense.map(c => `<div class="tx-item"><div class="tx-left"><div class="tx-icon">📂</div><div><div class="tx-name">${c}</div><div class="tx-date">Expense Category</div></div></div></div>`).join('');
+  let incomeHtml = categories.income.map(c => `<div class="tx-item"><div class="tx-left"><div class="tx-icon">💰</div><div><div class="tx-name">${c}</div><div class="tx-date">Income Category</div></div></div></div>`).join('');
+  container.innerHTML = `<div class="card"><div class="card-title">Manage Categories</div><div class="grid-2"><div><strong>Expense Categories</strong><div style="margin-top:10px">${expenseHtml}</div></div><div><strong>Income Categories</strong><div style="margin-top:10px">${incomeHtml}</div></div></div><div style="margin-top:16px;padding:12px;background:var(--bg);border-radius:12px">💡 Custom categories can be added via the Add Transaction page</div></div>`;
+}
+
+function payBill(id) { let tx = transactions.find(t => t.id === id); if (tx) { tx.status = 'paid'; updateFinancials(); showToast(`Paid ${formatMoney(tx.amount)}`, false); navigateTo('payables'); } }
+function receivePayment(id) { let tx = transactions.find(t => t.id === id); if (tx) { tx.status = 'paid'; updateFinancials(); showToast(`Received ${formatMoney(tx.amount)}`, false); navigateTo('receivables'); } }
+function exportReport() { let content = 'TECHO SOLUTIONS REPORT\n' + new Date().toLocaleString() + '\n\n' + transactions.map(t => `${t.date} | ${t.type} | ${t.category} | ${t.amount} M`).join('\n'); let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type: 'text/plain' })); a.download = `Techo_Report_${new Date().toISOString().slice(0, 10)}.txt`; a.click(); showToast('Report exported', false); }
+
+// Auth
+function setUserRole(role) { currentUserRole = role; document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active')); event.target.classList.add('active'); }
+function doLogin() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appShell').style.display = 'flex';
+  let name = currentUserRole === 'finance' ? 'Finance Team' : currentUserRole === 'manager' ? 'Management' : 'Cashier';
+  let avatar = currentUserRole === 'finance' ? 'FD' : currentUserRole === 'manager' ? 'MG' : 'CS';
+  document.getElementById('userName').innerText = name;
+  document.getElementById('userAvatar').innerText = avatar;
+  document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-LS', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · Maseru';
+  document.querySelectorAll('.nav-item').forEach(item => { item.addEventListener('click', () => { let page = item.getAttribute('data-page'); if (page) navigateTo(page); }); });
+  updateFinancials();
+  navigateTo('dashboard');
+}
+function logout() { document.getElementById('loginScreen').style.display = 'flex'; document.getElementById('appShell').style.display = 'none'; }
+
+// Make global
+window.navigateTo = navigateTo;
+window.quickSale = quickSale;
+window.verifyPayment = verifyPayment;
+window.dismissAlert = dismissAlert;
+window.payBill = payBill;
+window.receivePayment = receivePayment;
+window.addManualTransaction = addManualTransaction;
+window.updateCatSelect = updateCatSelect;
+window.setUserRole = setUserRole;
+window.doLogin = doLogin;
+window.logout = logout;
+window.exportReport = exportReport;
+</script>
+</body>
+</html>
